@@ -5,7 +5,7 @@
 
 1. USSD Gateway receives input → forwarded to Node.js backend
 2. Backend handles session (`sessionId`, `phoneNumber`, etc.)
-3. Database fetches crop data and calculates recommendation
+3. Database fetches crop data and calculates the recommendation
 4. Matches supplier by GPS or LGA
 5. Creates and sends SMS via gateway
 6. Logs transaction for analytics and support
@@ -14,7 +14,7 @@
 
 ## 📊 Mermaid Flowchart
 
-```mermaid
+`
 flowchart TD
   A[Farmer dials USSD *123#] --> B{Menu Options}
   B -->|1. Fertiliser| C[Select Crop Type]
@@ -25,3 +25,10 @@ flowchart TD
   F --> G[Send SMS to Farmer]
   G --> H[Log Session to Database]
   H --> I[Show USSD "Thank you" message]
+
+`
+
+
+
+
+
