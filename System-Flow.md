@@ -11,20 +11,26 @@
 6. Logs transaction for analytics and support
 
 ---
+## 🧩 System Modules and Their Functionality
 
-## 📊 Mermaid Flowchart
+| Module           | Functionality                                                              |
+|------------------|---------------------------------------------------------------------------|
+| **Crop Engine**  | Maintains crop types, nutrient needs, dosage per hectare                  |
+| **USSD Menu Logic** | Tree-structured menu with session tracking                                |
+| **SMS Module**   | Delivers multilingual, personalized content                               |
+| **Supplier Mapper** | Queries suppliers within radius of farmer’s location or LGA              |
+| **Analytics Tracker** | Logs usage, crop trends, and geo-distribution                           |
 
-`
-flowchart TD
-  A[Farmer dials USSD *123#] --> B{Menu Options}
-  B -->|1. Fertiliser| C[Select Crop Type]
-  B -->|2. Seed Input| C
-  C --> D[Enter Land Size]
-  D --> E[System Calculates Inputs]
-  E --> F[Match with Nearest Supplier]
-  F --> G[Send SMS to Farmer]
-  G --> H[Log Session to Database]
-  H --> I[Show USSD "Thank you" message]
+
+## Flowchart
+![image](https://github.com/user-attachments/assets/965f61e0-699b-4af2-be18-ef2a3f879426)
+
+## Tech Stack Interaction Visual
+![image](https://github.com/user-attachments/assets/35d4b611-e9c4-41de-8e67-33a9ed7aa507)
+
+
+
+
 
 `
 
