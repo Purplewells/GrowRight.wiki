@@ -1,16 +1,13 @@
 
----
+## 📦 System Flow Explained
 
-## 📦 System Flow (Node.js + Sequelize + SMS Gateway)
-
-1. USSD Gateway receives input → forwarded to Node.js backend
+1. USSD Gateway receives input → forwards it to Node.js backend
 2. Backend handles session (`sessionId`, `phoneNumber`, etc.)
 3. Database fetches crop data and calculates the recommendation
 4. Matches supplier by GPS or LGA
-5. Creates and sends SMS via gateway
-6. Logs transaction for analytics and support
+5. Creates and sends SMS via the gateway
+6. Log transaction for analytics and support
 
----
 ## 🧩 System Modules and Their Functionality
 
 | Module           | Functionality                                                              |
@@ -18,7 +15,7 @@
 | **Crop Engine**  | Maintains crop types, nutrient needs, dosage per hectare                  |
 | **USSD Menu Logic** | Tree-structured menu with session tracking                                |
 | **SMS Module**   | Delivers multilingual, personalized content                               |
-| **Supplier Mapper** | Queries suppliers within radius of farmer’s location or LGA              |
+| **Supplier Mapper** | Queries suppliers within a radius of the farmer’s location or LGA              |
 | **Analytics Tracker** | Logs usage, crop trends, and geo-distribution                           |
 
 
