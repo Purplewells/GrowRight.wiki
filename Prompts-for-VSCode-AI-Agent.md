@@ -59,4 +59,21 @@ You are an expert full-stack developer. Your task is to build GrowRight, a **Cro
 - Sample seed data scripts or scripts to initialise the DB.
 - Documentation and instructions to run locally.
 
+### Extend the Crop Advisory Application to a full Agribusiness Platform by implementing the following:
+
+- Farm and Asset Management modules with CRUD APIs.
+- Inventory and Supply Chain management, including procurement and stock tracking.
+- Marketplace features to list, buy, and sell farm products.
+- Financial transaction tracking and reports.
+- User roles include task and work order management.
+- Advanced analytics modules for forecasting and market insights.
+
+Update the Prisma schema with these new entities and relationships  
+Update backend API routes accordingly.  
+Update the frontend React app with new pages, forms, and dashboards using Bootstrap or Tailwind.  
+Maintain PWA features and mobile responsiveness.
+
+Provide seed data for farms, inventory, and marketplace listings for testing.
+
+
 Generate the Prisma schema and set up the Express backend with database connection and basic User CRUD APIs. Then, scaffold the React frontend with an authentication flow and UI layout using the chosen CSS framework.
