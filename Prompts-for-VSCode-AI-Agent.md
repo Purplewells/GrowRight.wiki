@@ -1,4 +1,4 @@
-You are an expert full-stack developer. Your task is to build a **Crop Advisory Application** with the following specifications:
+You are an expert full-stack developer. Your task is to build GrowRight, a **Crop Advisory Application** with the following specifications:
 
 ### Tech Stack:
 - Frontend: ReactJS (functional components + hooks), Bootstrap 5 or Tailwind CSS for styling, PWA support.
