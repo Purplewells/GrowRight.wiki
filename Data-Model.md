@@ -14,12 +14,75 @@ Each represents a system user, identified primarily by their phone number. Users
 ## T-SQL Create Table Script
 
 ```sql
-CREATE TABLE dbo.[User]
-(
+CREATE TABLE [User] (
     UserId INT IDENTITY(1,1) PRIMARY KEY,
-    PhoneNumber NVARCHAR(20) NOT NULL UNIQUE,
-    CreatedAt DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME()
+    Username NVARCHAR(100) UNIQUE NOT NULL,
+    Email NVARCHAR(255) UNIQUE NOT NULL,
+    PhoneNumber NVARCHAR(20),
+    PasswordHash NVARCHAR(255) NOT NULL,
+    IsActive BIT DEFAULT 1,
+    CreatedAt DATETIME DEFAULT GETDATE()
 );
+
+CREATE TABLE [Role] (
+    RoleId INT IDENTITY(1,1) PRIMARY KEY,
+    Name NVARCHAR(50) UNIQUE NOT NULL,
+    Description NVARCHAR(255)
+);
+
+CREATE TABLE UserRole (
+    UserId INT NOT NULL,
+    RoleId INT NOT NULL,
+    AssignedAt DATETIME DEFAULT GETDATE(),
+    PRIMARY KEY (UserId, RoleId),
+    FOREIGN KEY (UserId) REFERENCES [User](UserId),
+    FOREIGN KEY (RoleId) REFERENCES [Role](RoleId)
+);
+
+Defines what each role can do.
+CREATE TABLE [Permission] (
+    PermissionId INT IDENTITY(1,1) PRIMARY KEY,
+    Code NVARCHAR(50) UNIQUE NOT NULL,            -- e.g. 'can_create_listing'
+    Name NVARCHAR(100) NOT NULL,                  -- Human-friendly name
+    Description NVARCHAR(255),
+    GroupName NVARCHAR(100),                      -- e.g. 'Marketplace', 'Inventory'
+    Scope NVARCHAR(50) DEFAULT 'Global',          -- 'Global', 'Farm', 'User', etc.
+    IsActive BIT DEFAULT 1
+);
+
+
+Maps permissions to roles.
+CREATE TABLE RolePermission (
+    RoleId INT NOT NULL,
+    PermissionId INT NOT NULL,
+    PRIMARY KEY (RoleId, PermissionId),
+    FOREIGN KEY (RoleId) REFERENCES [Role](RoleId),
+    FOREIGN KEY (PermissionId) REFERENCES [Permission](PermissionId)
+);
+
+-- UserSession / LoginAudit (optional)
+-- Tracks login history or session data
+CREATE TABLE UserSession (
+    SessionId UNIQUEIDENTIFIER PRIMARY KEY DEFAULT NEWID(),
+    UserId INT NOT NULL,
+    IPAddress NVARCHAR(45),
+    DeviceInfo NVARCHAR(255),
+    LoginTime DATETIME DEFAULT GETDATE(),
+    LogoutTime DATETIME,
+    FOREIGN KEY (UserId) REFERENCES [User](UserId)
+);
+
+--It makes your authentication system:
+CREATE TABLE UserRole (
+    UserId INT NOT NULL,
+    RoleId INT NOT NULL,
+    AssignedAt DATETIME DEFAULT GETDATE(),
+    PRIMARY KEY (UserId, RoleId),
+    CONSTRAINT FK_UserRole_User FOREIGN KEY (UserId) REFERENCES [User](UserId),
+    CONSTRAINT FK_UserRole_Role FOREIGN KEY (RoleId) REFERENCES [Role](RoleId)
+);
+
+
 ```
 
 # 2. Session
