@@ -286,3 +286,90 @@ CREATE TABLE dbo.Analytics
 );
 
 ```
+
+```
+-- Farm Table
+CREATE TABLE Farm (
+    FarmId INT IDENTITY(1,1) PRIMARY KEY,
+    UserId INT NOT NULL,  -- FK to User table
+    Name NVARCHAR(100) NOT NULL,
+    Location NVARCHAR(200),
+    Size DECIMAL(10,2), -- e.g., in hectares or acres
+    SoilType NVARCHAR(50),
+    CreatedAt DATETIME DEFAULT GETDATE(),
+    CONSTRAINT FK_Farm_User FOREIGN KEY (UserId) REFERENCES [User](UserId)
+);
+
+-- FarmAsset Table
+CREATE TABLE FarmAsset (
+    AssetId INT IDENTITY(1,1) PRIMARY KEY,
+    FarmId INT NOT NULL,
+    Type NVARCHAR(50) NOT NULL,
+    Description NVARCHAR(255),
+    PurchaseDate DATE,
+    Status NVARCHAR(50), -- e.g., Active, Maintenance, Retired
+    CreatedAt DATETIME DEFAULT GETDATE(),
+    CONSTRAINT FK_FarmAsset_Farm FOREIGN KEY (FarmId) REFERENCES Farm(FarmId)
+);
+
+-- InventoryItem Table
+CREATE TABLE InventoryItem (
+    ItemId INT IDENTITY(1,1) PRIMARY KEY,
+    SupplierId INT NOT NULL,
+    Name NVARCHAR(100) NOT NULL,
+    Category NVARCHAR(50),
+    Quantity INT DEFAULT 0,
+    Price DECIMAL(18,2) NOT NULL,
+    CreatedAt DATETIME DEFAULT GETDATE(),
+    CONSTRAINT FK_InventoryItem_Supplier FOREIGN KEY (SupplierId) REFERENCES Supplier(SupplierId)
+);
+
+-- Order Table
+CREATE TABLE [Order] (
+    OrderId INT IDENTITY(1,1) PRIMARY KEY,
+    BuyerId INT NOT NULL,
+    SupplierId INT NOT NULL,
+    OrderDate DATETIME DEFAULT GETDATE(),
+    Status NVARCHAR(50) DEFAULT 'Pending', -- e.g., Pending, Completed, Cancelled
+    TotalAmount DECIMAL(18,2) NOT NULL,
+    CONSTRAINT FK_Order_Buyer FOREIGN KEY (BuyerId) REFERENCES [User](UserId),
+    CONSTRAINT FK_Order_Supplier FOREIGN KEY (SupplierId) REFERENCES Supplier(SupplierId)
+);
+
+-- PaymentTransaction Table
+CREATE TABLE PaymentTransaction (
+    TransactionId INT IDENTITY(1,1) PRIMARY KEY,
+    UserId INT NOT NULL,
+    Amount DECIMAL(18,2) NOT NULL,
+    PaymentMethod NVARCHAR(50), -- e.g., Card, MobileMoney, BankTransfer
+    Status NVARCHAR(50), -- e.g., Completed, Failed, Pending
+    TransactionDate DATETIME DEFAULT GETDATE(),
+    CONSTRAINT FK_PaymentTransaction_User FOREIGN KEY (UserId) REFERENCES [User](UserId)
+);
+
+-- MarketplaceListing Table
+CREATE TABLE MarketplaceListing (
+    ListingId INT IDENTITY(1,1) PRIMARY KEY,
+    SellerId INT NOT NULL, -- FK to User or Supplier depending on model
+    ProductId INT NOT NULL, -- FK to Crop or Product table (depending on your model)
+    Price DECIMAL(18,2) NOT NULL,
+    Quantity INT NOT NULL,
+    Description NVARCHAR(255),
+    CreatedAt DATETIME DEFAULT GETDATE(),
+    CONSTRAINT FK_MarketplaceListing_Seller FOREIGN KEY (SellerId) REFERENCES [User](UserId),
+    -- If Product table exists, add FK here:
+    -- CONSTRAINT FK_MarketplaceListing_Product FOREIGN KEY (ProductId) REFERENCES Product(ProductId)
+);
+
+-- Task / WorkOrder Table
+CREATE TABLE Task (
+    TaskId INT IDENTITY(1,1) PRIMARY KEY,
+    AssignedTo INT NOT NULL, -- FK to User or AdminStaff
+    Status NVARCHAR(50) DEFAULT 'Open', -- e.g., Open, InProgress, Completed, Cancelled
+    Priority NVARCHAR(20) DEFAULT 'Normal', -- e.g., Low, Normal, High, Critical
+    Description NVARCHAR(500),
+    DueDate DATE,
+    CreatedAt DATETIME DEFAULT GETDATE(),
+    CONSTRAINT FK_Task_AssignedTo FOREIGN KEY (AssignedTo) REFERENCES [User](UserId)
+);
+```
