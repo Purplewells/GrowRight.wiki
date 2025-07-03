@@ -7,6 +7,8 @@ You are an expert full-stack developer. Your task is to build GrowRight, a **Cro
 - Database: SQL Server (use Prisma schema to model).
 - Deployment: Local dev environment initially.
 
+Authentication: Explore A full Node.js auth example using JWT, key generation + middleware for Express.js
+
 ### Features to implement:
 
 1. **User Management**:
