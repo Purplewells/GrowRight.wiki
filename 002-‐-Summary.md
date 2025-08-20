@@ -1,4 +1,4 @@
-## 🧭 Overview - Hybrid USSD + Web App Crop Advisory System
+## 🧭 Overview 
 
 This system provides farmers with crop recommendations and local supplier contacts using a **hybrid architecture**:
 
@@ -9,23 +9,21 @@ This system provides farmers with crop recommendations and local supplier contac
 
 - Reach both smartphone and feature phone users.
 - Deliver actionable agricultural insights.
-Enhance the user experience through a progressive transition from USSD to mobile web.
+- Enhance the user experience through a progressive transition from USSD to mobile web.
 - Enable feedback and advanced features for smartphone users.
 
 ## 🔁 Workflow: Hybrid Flow
 
 ### A. USSD Workflow
-
-1. User dials `*123#`.
-2. Navigates through the menu:
+* User dials `*123#` and navigates through the menu.
    - Select Crop
    - Provide Location (LGA/GPS)
-3. Receives a brief SMS summary:
+* Receives a brief SMS summary:
 
 Outcome 👍 
-Use maize this season. Fertilise with NPK 20:10:10.
-Supplier nearby: GreenAgro, 0802xxxxxxx
-More info: agriapp.link/rec/1234
+- Use maize this season. Fertilise with NPK 20:10:10.
+- Supplier nearby: GreenAgro, 0802xxxxxxx
+- More info: agriapp.link/rec/1234
 
 ### B. Web App Workflow (PWA)
 
@@ -47,16 +45,6 @@ More info: agriapp.link/rec/1234
 - Supplier List with filter (LGA, GPS proximity)
 - Feedback/Rating form
 - Offline caching of last recommendation (PWA)
-
-## 🛠️ Technical Stack
-
-| Layer        | Tech Choice                  |
-|--------------|------------------------------|
-| Frontend     | React + Tailwind CSS         |
-| PWA Support  | Workbox + Service Workers    |
-| Backend API  | Node.js (Express)            |
-| Database     | PostgreSQL or MongoDB        |
-| Hosting      | Vercel / Netlify / Firebase  |
 
 ## 📱 Mobile Responsiveness & Offline Use
 
@@ -105,6 +93,15 @@ agriapp.link/rec/1234
 
 ## 🧱 Suggested Directory Structure (Web App)
 
+## 🛠️ Technical Stack
+
+| Layer        | Tech Choice                  |
+|--------------|------------------------------|
+| Frontend     | React + Tailwind CSS         |
+| PWA Support  | Workbox + Service Workers    |
+| Backend API  | Node.js (Express)            |
+| Database     | PostgreSQL or MongoDB        |
+| Hosting      | Vercel / Netlify / Firebase  |
 
 ## 🔜 Future Enhancements
 
